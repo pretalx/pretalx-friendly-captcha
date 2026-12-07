@@ -25,6 +25,20 @@ class FriendlycaptchaSettingsView(PermissionRequired, FormView):
 
     def form_valid(self, form):
         form.save()
+        if form.has_changed():
+            data = (
+                {"secret": form.cleaned_data["secret"]}
+                if "secret" in form.changed_data
+                else None
+            )
+            self.request.event.log_action(
+                "pretalx_friendlycaptcha.settings.update",
+                person=self.request.user,
+                orga=True,
+                data=data,
+                old_data={key: form.initial.get(key) for key in form.fields},
+                new_data={key: form.cleaned_data.get(key) for key in form.fields},
+            )
         messages.success(
             self.request, _("The FriendlyCaptcha CfP step settings were updated.")
         )

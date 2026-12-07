@@ -27,6 +27,8 @@ class FriendlycaptchaSettings(models.Model):
         ),
     )
 
+    objects = ScopedManager(event="event")
+
     def __str__(self):
         return f"FriendlycaptchaSettings(event={self.event})"
 
