@@ -1,10 +1,11 @@
 {% extends "orga/base.html" %}
+{% load i18n %}
 
-{% block extra_title %}FriendlyCaptcha Settings ::
+{% block extra_title %}{% translate "FriendlyCaptcha Settings" %} ::
 {% endblock extra_title %}
 
 {% block content %}
-    <h2 class="page-heading">FriendlyCaptcha Settings</h2>
+    <h2 class="page-heading">{% translate "FriendlyCaptcha Settings" %}</h2>
 
     {% include "orga/includes/base_form.html" %}
 {% endblock content %}

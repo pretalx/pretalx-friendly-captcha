@@ -1,5 +1,6 @@
 from django.dispatch import receiver
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from pretalx.cfp.signals import cfp_steps
 from pretalx.orga.signals import event_copy_data, nav_event_settings
@@ -41,3 +42,11 @@ def copy_event_settings(sender, other, **kwargs):
     old_settings.pk = None
     old_settings.event = sender
     old_settings.save()
+
+
+@receiver(
+    activitylog_display, dispatch_uid="pretalx_friendlycaptcha_activitylog_display"
+)
+def pretalx_friendlycaptcha_activitylog_display(sender, activitylog, **kwargs):
+    if activitylog.action_type == "pretalx_friendlycaptcha.settings.update":
+        return _("The FriendlyCaptcha settings have been modified.")

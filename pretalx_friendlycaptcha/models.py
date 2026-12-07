@@ -1,4 +1,6 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
+from django_scopes import ScopedManager
 
 
 class FriendlycaptchaSettings(models.Model):
@@ -7,20 +9,22 @@ class FriendlycaptchaSettings(models.Model):
         on_delete=models.CASCADE,
         related_name="pretalx_friendlycaptcha_settings",
     )
-    secret = models.CharField(max_length=200, default="", verbose_name="API Key")
+    secret = models.CharField(max_length=200, default="", verbose_name=_("API Key"))
     site_key = models.CharField(
         max_length=200,
         default="",
         null=True,
         blank=True,
-        verbose_name="Application key",
-        help_text="Create a new application and copy the string starting with FC…",
+        verbose_name=_("Application key"),
+        help_text=_("Create a new application and copy the string starting with FC…"),
     )
     endpoint = models.CharField(
         max_length=200,
         choices=[("US", "US"), ("EU", "EU")],
         default="US",
-        help_text="If you are on the Advanced or Enterprise plan, you can set the location of the endpoint to EU.",
+        help_text=_(
+            "If you are on the Advanced or Enterprise plan, you can set the location of the endpoint to EU."
+        ),
     )
 
     def __str__(self):
